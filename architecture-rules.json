@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "watcher-id",
+  "documentRef": "architecture.md",
+  "owner": "Agent 20 (Architecture)",
+  "validator": "Agent 7 (Anti-Slop Enforcer)",
+  "rules": [
+    {
+      "id": "ARCH-001",
+      "category": "forbidden-imports",
+      "severity": "error",
+      "description": "UI pages and components must not import concrete adapters directly. Use hooks/useCards.ts or services/adapter.ts.",
+      "globs": ["src/pages/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+      "pattern": "from\\s+['\"][^'\"]*(appsScriptAdapter|localDemoAdapter|demoSeed)['\"]",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-002",
+      "category": "forbidden-imports",
+      "severity": "error",
+      "description": "Lower layers (lib, types) must not import from higher layers (services, hooks, components, pages).",
+      "globs": ["src/lib/**/*.{ts,tsx}", "src/types/**/*.{ts,tsx}"],
+      "pattern": "from\\s+['\"][^'\"]*(services|hooks|components|pages)/",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-003",
+      "category": "forbidden-imports",
+      "severity": "error",
+      "description": "Services must not import from UI or hooks layers.",
+      "globs": ["src/services/**/*.{ts,tsx}"],
+      "pattern": "from\\s+['\"][^'\"]*(hooks|components|pages)/",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-004",
+      "category": "forbidden-imports",
+      "severity": "error",
+      "description": "Hooks must not import from pages or components.",
+      "globs": ["src/hooks/**/*.{ts,tsx}"],
+      "pattern": "from\\s+['\"][^'\"]*(components|pages)/",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-005",
+      "category": "boundary-network",
+      "severity": "error",
+      "description": "Direct fetch() calls are forbidden inside UI components, pages, and hooks. Route API calls through services/appsScriptAdapter.ts.",
+      "globs": ["src/pages/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}", "src/hooks/**/*.{ts,tsx}"],
+      "pattern": "\\bfetch\\s*\\(",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-006",
+      "category": "boundary-storage",
+      "severity": "error",
+      "description": "Direct localStorage or sessionStorage access is forbidden outside src/lib/storage.ts.",
+      "globs": ["src/**/*.{ts,tsx}"],
+      "excludeGlobs": ["src/lib/storage.ts"],
+      "pattern": "\\b(window\\.)?(localStorage|sessionStorage)\\b",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-007",
+      "category": "security-credentials",
+      "severity": "error",
+      "description": "Plaintext initial password sktidvo must never appear in client source, public assets, or built dist output.",
+      "globs": ["src/**/*.{ts,tsx,css}", "public/**/*", "index.html", "dist/**/*"],
+      "pattern": "sktidvo",
+      "flags": "i",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-008",
+      "category": "security-sinks",
+      "severity": "error",
+      "description": "Unsafe DOM and code execution sinks are forbidden across src.",
+      "globs": ["src/**/*.{ts,tsx}"],
+      "pattern": "\\b(dangerouslySetInnerHTML|innerHTML|outerHTML|eval\\s*\\(|new\\s+Function\\s*\\()",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-009",
+      "category": "security-links",
+      "severity": "error",
+      "description": "Links using target='_blank' must include rel='noopener noreferrer'.",
+      "globs": ["src/pages/**/*.tsx", "src/components/**/*.tsx"],
+      "pattern": "target=[\"']_blank[\"']",
+      "requireNearbyPattern": "noopener\\s+noreferrer",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-010",
+      "category": "relative-paths",
+      "severity": "error",
+      "description": "vite.config.ts must configure relative base './' for GitHub Pages subpath deployment.",
+      "globs": ["vite.config.ts"],
+      "pattern": "base\\s*:\\s*['\"]\\./['\"]",
+      "mustMatch": true
+    },
+    {
+      "id": "ARCH-011",
+      "category": "relative-paths",
+      "severity": "error",
+      "description": "Service Worker registration must use relative './sw.js' with scope './'.",
+      "globs": ["src/**/*.{ts,tsx}"],
+      "pattern": "serviceWorker\\.register\\(\\s*['\"]\\./sw\\.js['\"]\\s*,\\s*\\{\\s*scope\\s*:\\s*['\"]\\./['\"]\\s*\\}\\s*\\)",
+      "mustMatch": true
+    },
+    {
+      "id": "ARCH-012",
+      "category": "disallowed-root-absolute",
+      "severity": "error",
+      "description": "Disallowed root-absolute /assets/, /brand/, /sw.js, or /index.html paths in src, public/sw.js, or index.html.",
+      "globs": ["src/**/*.{ts,tsx,css}", "public/sw.js", "index.html"],
+      "pattern": "(['\"`(])/(assets|brand|sw\\.js|index\\.html)",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-013",
+      "category": "disallowed-root-absolute",
+      "severity": "error",
+      "description": "Built dist/index.html must not contain root-absolute /assets/ or /brand/ references.",
+      "globs": ["dist/index.html"],
+      "pattern": "(href|src)=['\"]/(assets|brand)/",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-014",
+      "category": "color-tokens",
+      "severity": "error",
+      "description": "Tailwind CSS v4 @theme tokens must be defined in src/styles/tokens.css as the single source of truth.",
+      "globs": ["src/styles/tokens.css"],
+      "pattern": "@theme\\s*\\{",
+      "mustMatch": true
+    },
+    {
+      "id": "ARCH-015",
+      "category": "color-tokens",
+      "severity": "error",
+      "description": "Required SPMC SKTI brand tokens must exist in src/styles/tokens.css.",
+      "globs": ["src/styles/tokens.css"],
+      "requiredSubstrings": [
+        "#1A6B78",
+        "#145560",
+        "#E8F3F5",
+        "#3B6E4C",
+        "#EAF3ED",
+        "#B5D1B8",
+        "#9E1418",
+        "#FCEBEC",
+        "#121A4A",
+        "#334155",
+        "#64748B",
+        "#FFFFFF",
+        "#F4F7F7",
+        "#D8E4E6"
+      ]
+    },
+    {
+      "id": "ARCH-016",
+      "category": "banned-colors",
+      "severity": "error",
+      "description": "Generic template purple, violet, and fuchsia palette hexes or utility classes are banned.",
+      "globs": ["src/**/*.{ts,tsx,css}", "dist/**/*.css"],
+      "pattern": "(#8b5cf6|#7c3aed|#a855f7|#9333ea|#c084fc|#6366f1|\\b(bg|text|border|ring|from|via|to)-(purple|violet|fuchsia|indigo)-\\d+)",
+      "flags": "i",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-017",
+      "category": "zero-photos",
+      "severity": "error",
+      "description": "Zero-photo policy forbids file upload inputs, camera capture, and photo/avatar schema fields.",
+      "globs": ["src/**/*.{ts,tsx}"],
+      "pattern": "(type\\s*=\\s*['\"]file['\"]|\\b(avatarUrl|photoUrl|profilePhoto|avatar_url|photo_url)\\b)",
+      "flags": "i",
+      "mustMatch": false
+    },
+    {
+      "id": "ARCH-018",
+      "category": "privacy-noindex",
+      "severity": "error",
+      "description": "index.html and dist/index.html must emit noindex, nofollow robots metadata.",
+      "globs": ["index.html", "dist/index.html"],
+      "pattern": "<meta[^>]*name=['\"]robots['\"][^>]*content=['\"]noindex,\\s*nofollow['\"]",
+      "flags": "i",
+      "mustMatch": true
+    },
+    {
+      "id": "ARCH-019",
+      "category": "routing-contract",
+      "severity": "error",
+      "description": "Hash router must implement all required routes: #/c/:slug, #/admin, #/admin/login, #/admin/cards/:id, #/admin/badge/:id, #/admin/audit.",
+      "globs": ["src/hooks/useHashRoute.ts", "src/App.tsx"],
+      "requiredSubstrings": [
+        "/c/",
+        "/admin",
+        "/admin/login",
+        "/admin/cards/",
+        "/admin/badge/",
+        "/admin/audit"
+      ]
+    },
+    {
+      "id": "ARCH-020",
+      "category": "component-size",
+      "severity": "warning",
+      "description": "UI components and pages should stay focused and under 300 lines to prevent monolithic responsibilities.",
+      "globs": ["src/components/**/*.tsx", "src/pages/**/*.tsx"],
+      "maxLines": 300
+    },
+    {
+      "id": "ARCH-021",
+      "category": "component-responsibility",
+      "severity": "warning",
+      "description": "src/index.css must import ./styles/tokens.css rather than duplicating raw theme palette definitions.",
+      "globs": ["src/index.css"],
+      "pattern": "@import\\s+['\"]\\./styles/tokens\\.css['\"]",
+      "mustMatch": true
+    },
+    {
+      "id": "ARCH-022",
+      "category": "motion-safety",
+      "severity": "error",
+      "description": "CSS stylesheets must include prefers-reduced-motion: reduce fallback rules.",
+      "globs": ["src/**/*.css"],
+      "pattern": "prefers-reduced-motion\\s*:\\s*reduce",
+      "mustMatch": true
+    }
+  ]
+}

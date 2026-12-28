@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* SPMC SKTI Official Brand Palette (14 required tokens) */
+  --color-teal-primary: #1A6B78;
+  --color-teal-dark: #145560;
+  --color-teal-mist: #E8F3F5;
+  --color-clinical-green: #3B6E4C;
+  --color-soft-green: #EAF3ED;
+  --color-soft-sage: #B5D1B8;
+  --color-renal-crimson: #9E1418;
+  --color-soft-crimson: #FCEBEC;
+  --color-deep-navy: #121A4A;
+  --color-ink-body: #334155;
+  --color-ink-muted: #4B5B6B;
+  --color-ink-muted-base: #64748B;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F4F7F7;
+  --color-border-cool: #D8E4E6;
+
+  /* Semantic aliases for DESIGN.md compatibility */
+  --color-primary: #1A6B78;
+  --color-primary-hover: #145560;
+  --color-primary-soft: #E8F3F5;
+  --color-green: #3B6E4C;
+  --color-green-soft: #EAF3ED;
+  --color-sage: #B5D1B8;
+  --color-crimson: #9E1418;
+  --color-crimson-soft: #FCEBEC;
+  --color-ink: #121A4A;
+  --color-slate: #334155;
+  --color-muted: #4B5B6B;
+  --color-hairline: #D8E4E6;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-section: 12px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+  --radius-pill: 9999px;
+
+  /* Shadows (quiet clinical depth) */
+  --shadow-card: 0 1px 2px rgba(18, 26, 74, 0.05), 0 8px 24px rgba(18, 26, 74, 0.06);
+  --shadow-card-hover: 0 6px 18px rgba(26, 107, 120, 0.08);
+  --shadow-modal: 0 18px 42px rgba(18, 26, 74, 0.14);
+  --shadow-embossed: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-body);
+  }
+
+  /* Accessible WCAG 2.2 AA focus ring across all interactive elements */
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-teal-primary);
+    outline-offset: 2px;
+  }
+
+  /* Mandatory tabular numerals for operational identifiers */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.skti-card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-cool);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.skti-card-code-chip {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  background-color: var(--color-canvas);
+  color: var(--color-deep-navy);
+  border: 1px solid var(--color-border-cool);
+  border-radius: var(--radius-badge);
+  box-shadow: var(--shadow-embossed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

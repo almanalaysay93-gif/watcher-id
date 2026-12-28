@@ -1,0 +1,18 @@
+{
+  "name": "SKTI Watcher ID",
+  "short_name": "Watcher ID",
+  "description": "SPMC SKTI reusable NFC watcher pass directory and public card viewer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1A6B78",
+  "background_color": "#F4F7F7",
+  "icons": [
+    {
+      "src": "./brand/spmc-skti-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

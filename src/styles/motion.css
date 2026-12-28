@@ -1,0 +1,193 @@
+/* GPU-composited clinical choreography (transform & opacity only) */
+
+@keyframes skti-nfc-halo {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes skti-card-settle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes skti-item-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes skti-header-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  25% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes skti-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes skti-modal-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes skti-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skti-nfc-halo {
+  position: relative;
+}
+
+.skti-nfc-halo::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-teal-primary);
+  pointer-events: none;
+  opacity: 0;
+  animation: skti-nfc-halo 460ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.skti-card-enter {
+  animation: skti-card-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skti-link-stagger {
+  animation: skti-item-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: min(calc(var(--stagger-index, 0) * 45ms), 270ms);
+}
+
+.skti-dir-stagger {
+  animation: skti-item-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: min(calc(var(--stagger-index, 0) * 30ms), 240ms);
+}
+
+.skti-header-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.skti-header-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: skti-header-sheen 900ms ease-out 180ms 1 forwards;
+}
+
+.skti-press {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.skti-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skti-press-lift:hover:not(:disabled) {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+.skti-modal-backdrop {
+  animation: skti-backdrop-in 180ms ease-out both;
+}
+
+.skti-modal-panel {
+  animation: skti-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skti-toast-enter {
+  animation: skti-toast-in 200ms ease-out both;
+}
+
+/* Complete reduced-motion safety fallback */
+@media (prefers-reduced-motion: reduce) {
+  .skti-nfc-halo::after,
+  .skti-header-sheen::after {
+    display: none;
+    animation: none;
+  }
+
+  .skti-card-enter,
+  .skti-link-stagger,
+  .skti-dir-stagger,
+  .skti-modal-backdrop,
+  .skti-modal-panel,
+  .skti-toast-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .skti-press,
+  .skti-press-lift {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease !important;
+  }
+
+  .skti-press:active:not(:disabled),
+  .skti-press-lift:hover:not(:disabled) {
+    transform: none !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+}

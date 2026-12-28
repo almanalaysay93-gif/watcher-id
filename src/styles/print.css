@@ -1,0 +1,67 @@
+/* Clean printable CR80 / clinical ID badge layout */
+
+.skti-print-sheet {
+  background-color: var(--color-surface);
+}
+
+.skti-cr80-badge {
+  width: 85.6mm;
+  min-height: 54mm;
+  background-color: #FFFFFF;
+  border: 1px solid #B5D1B8;
+  border-radius: 3mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #121A4A;
+}
+
+.skti-cr80-badge-vertical {
+  width: 54mm;
+  min-height: 85.6mm;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #121A4A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  header[data-admin-header],
+  nav,
+  [data-demo-banner],
+  [data-toast-region] {
+    display: none !important;
+  }
+
+  .skti-print-root {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+  }
+
+  .skti-cr80-badge {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 0.75pt solid #B5D1B8 !important;
+  }
+}
